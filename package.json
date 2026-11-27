@@ -1,0 +1,27 @@
+{
+	"name": "gis.egypt",
+	"version": "1.0.0-pre-release-1",
+	"description": "A web map developed using Leaflet.js, an open-source JavaScript library for interactive maps. The web map provides detailed information about Egypt's administration boundaries and population.",
+	"directories": {
+		"doc": "docs"
+	},
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1"
+	},
+	"repository": {
+	"type": "git",
+		"url": "git+https://github.com/essamatefelsherif/gis.egypt.git"
+	},
+	"keywords": [],
+	"author": {
+		"name" : "Essam A. El-Sherif",
+		"email": "esm.elsh@gmail.com",
+		"url"  : "https://essamatefelsherif.github.io/whoami"
+	},
+	"license": "MIT",
+	"type": "commonjs",
+	"bugs": {
+		"url": "https://github.com/essamatefelsherif/gis.egypt/issues"
+	},
+	"homepage": "https://github.com/essamatefelsherif/gis.egypt#readme"
+}
