@@ -1,4 +1,4 @@
-function onLoad(){
+window.onload = () => {
 
 	const { basemap_layers, basemap_default } = init_basemap();
 
@@ -33,9 +33,9 @@ function onLoad(){
 		var flag_path = './img/gis/egypt', flag;
 		var esm = L.esmEgypt();
 
-		var geojson_eg0 = esm.getEgypt().eg0;
-		var geojson_eg1 = esm.getEgypt().eg1;
-		var geojson_eg2 = esm.getEgypt().eg2;
+		var geojson_eg0 = esm.getEgyptFeatures().eg0;
+		var geojson_eg1 = esm.getEgyptFeatures().eg1;
+		var geojson_eg2 = esm.getEgyptFeatures().eg2;
 
 		var pop = esm.getEgyptPop();
 
@@ -279,9 +279,6 @@ function onLoad(){
 			}
 		}
 	}
-
-
-
 
 	function screen_1(){
 		map_1.options.minZoom = 4; map_1.options.maxZoom = 18;
@@ -565,7 +562,7 @@ function init_basemap(){
 		basemap_layers  = provider.getProviderTitleSsl();
 	}
 	else{
-		basemap_layers  = provider.getProviderTitleUrl()
+		basemap_layers  = provider.getProviderTitleUrl();
 	}
 	basemap_credits = provider.getProviderTitleCredit();
 

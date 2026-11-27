@@ -8,9 +8,11 @@
 	else
 		factory(global.L);
 
-}(this, function(exports){ 'use strict';
+}(this, function(exports){
 
-	const egypt = {
+	'use strict';
+
+	const egyptFeatures = {
 		eg0: {
 			"type": "FeatureCollection",
 			"crs": {
@@ -439,31 +441,61 @@
 		}
 	};
 
+	// https://www.capmas.gov.eg/home (Fri 27-Nov-2026)
 	const egyptPop = {
-		"EG": 94798827,
-		"EG01": 9539673, "EG02": 5163750, "EG03": 749371, "EG04": 728180, "EG11": 1496765, "EG12": 6492381, "EG13": 7163824,
-		"EG14": 5627420, "EG15": 3362185, "EG16": 4999633, "EG17": 4301601, "EG18": 6171613, "EG19": 1303993, "EG21": 8632021,
-		"EG22": 3154100, "EG23": 3596954, "EG24": 5497095, "EG25": 4383289, "EG26": 4967409, "EG27": 3164281, "EG28": 1473975,
-		"EG29": 1250209, "EG31": 359888, "EG32": 241247, "EG33": 425624, "EG34": 450328, "EG35": 102018
+		"EG"  : [94798827, ],		// "ADM0_EN": "Egypt"          109814553
+		"EG01": [9539673, ],		// "ADM1_EN": "Cairo"			10550836
+		"EG02": [5163750, ],		// "ADM1_EN": "Alexandria"       5694989
+		"EG03": [749371, ],			// "ADM1_EN": "Port Said"         807372
+		"EG04": [728180, ],			// "ADM1_EN": "Suez"              819567
+		"EG11": [1496765, ],		// "ADM1_EN": "Damietta"         1666670
+		"EG12": [6492381, ],		// "ADM1_EN": "Dakahlia"         7289211
+		"EG13": [7163824, ],		// "ADM1_EN": "Sharkia"          8242756
+		"EG14": [5627420, ],		// "ADM1_EN": "Kalyoubia"        6373717
+		"EG15": [3362185, ],		// "ADM1_EN": "Kafr El-Shikh"    3857374
+		"EG16": [4999633, ],		// "ADM1_EN": "Gharbia"          5622010
+		"EG17": [4301601, ],		// "ADM1_EN": "Menoufia"         4926947
+		"EG18": [6171613, ],		// "ADM1_EN": "Behera"           7203971
+		"EG19": [1303993, ],		// "ADM1_EN": "Ismailia"         1528216
+		"EG21": [8632021, ],		// "ADM1_EN": "Giza"             9906019
+		"EG22": [3154100, ],		// "ADM1_EN": "Beni Suef"        3802632
+		"EG23": [3596954, ],		// "ADM1_EN": "Fayoum"           4315024
+		"EG24": [5497095, ],		// "ADM1_EN": "Menia"            6719377
+		"EG25": [4383289, ],		// "ADM1_EN": "Assiut"           5386932
+		"EG26": [4967409, ],		// "ADM1_EN": "Suhag"            6101380
+		"EG27": [3164281, ],		// "ADM1_EN": "Qena"             3856969
+		"EG28": [1473975, ],		// "ADM1_EN": "Aswan"            1745778
+		"EG29": [1250209, ],		// "ADM1_EN": "Luxor"            1480004
+		"EG31": [359888, ],			// "ADM1_EN": "Red Sea"           423217
+		"EG32": [241247, ],			// "ADM1_EN": "New Valley"        278847
+		"EG33": [425624, ],			// "ADM1_EN": "Matrouh"           610330
+		"EG34": [450328, ],			// "ADM1_EN": "North Sinai"       483347
+		"EG35": [102018, ],			// "ADM1_EN": "South Sinai"       121049
 	};
 
 	const mixin = {};
-	mixin.egypt = egypt;
-	mixin.egyptPop = egyptPop;
+	mixin['egyptFeatures'] = egyptFeatures;
+	mixin['egyptPop'] = egyptPop;
 
-	var EsmEgypt = L.Class.extend({
+	const EsmEgypt = L.Class.extend({
 			includes: mixin,
 
-			getEgypt: function(){
-				return this.egypt;
+			getEgyptFeatures: function(){
+				return this.egyptFeatures;
 			},
 
-			getEgyptPop: function(){
-				return this.egyptPop;
+			getEgyptPop: function(n = 0){
+				const obj = {};
+
+				for(let k in this.egyptPop){
+					obj[k] = this.egyptPop[k][n];
+				}
+
+				return obj;
 			},
 	});
 
-	var esmEgypt = function(){
+	const esmEgypt = function(){
 		return new EsmEgypt();
 	}
 

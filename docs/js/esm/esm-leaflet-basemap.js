@@ -62,7 +62,7 @@ const basemap = {
 		standard:{
 			title:    'OSM Standard',
 			credit:   '© OpenStreetMap contributors, CC-BY-SA',
-			url:      'http://tile.openstreetmap.org/{z}/{x}/{y}.png',
+			url:      'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
 			ssl:      'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
 			yorigin:  'top',
 			zoom_min: 0,
