@@ -6,22 +6,26 @@
 		"doc": "docs"
 	},
 	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1"
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"start": "serve docs"
 	},
 	"repository": {
-	"type": "git",
+		"type": "git",
 		"url": "git+https://github.com/essamatefelsherif/gis.egypt.git"
 	},
 	"keywords": [],
 	"author": {
-		"name" : "Essam A. El-Sherif",
+		"name": "Essam A. El-Sherif",
 		"email": "esm.elsh@gmail.com",
-		"url"  : "https://essamatefelsherif.github.io/whoami"
+		"url": "https://essamatefelsherif.github.io/whoami"
 	},
 	"license": "MIT",
 	"type": "commonjs",
 	"bugs": {
 		"url": "https://github.com/essamatefelsherif/gis.egypt/issues"
 	},
-	"homepage": "https://github.com/essamatefelsherif/gis.egypt#readme"
+	"homepage": "https://github.com/essamatefelsherif/gis.egypt#readme",
+	"dependencies": {
+		"serve": "^14.2.8"
+	}
 }

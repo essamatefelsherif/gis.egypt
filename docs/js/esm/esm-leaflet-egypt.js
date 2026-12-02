@@ -443,34 +443,34 @@
 
 	// https://www.capmas.gov.eg/home (Fri 27-Nov-2026)
 	const egyptPop = {
-		"EG"  : [94798827, ],		// "ADM0_EN": "Egypt"          109814553
-		"EG01": [9539673, ],		// "ADM1_EN": "Cairo"			10550836
-		"EG02": [5163750, ],		// "ADM1_EN": "Alexandria"       5694989
-		"EG03": [749371, ],			// "ADM1_EN": "Port Said"         807372
-		"EG04": [728180, ],			// "ADM1_EN": "Suez"              819567
-		"EG11": [1496765, ],		// "ADM1_EN": "Damietta"         1666670
-		"EG12": [6492381, ],		// "ADM1_EN": "Dakahlia"         7289211
-		"EG13": [7163824, ],		// "ADM1_EN": "Sharkia"          8242756
-		"EG14": [5627420, ],		// "ADM1_EN": "Kalyoubia"        6373717
-		"EG15": [3362185, ],		// "ADM1_EN": "Kafr El-Shikh"    3857374
-		"EG16": [4999633, ],		// "ADM1_EN": "Gharbia"          5622010
-		"EG17": [4301601, ],		// "ADM1_EN": "Menoufia"         4926947
-		"EG18": [6171613, ],		// "ADM1_EN": "Behera"           7203971
-		"EG19": [1303993, ],		// "ADM1_EN": "Ismailia"         1528216
-		"EG21": [8632021, ],		// "ADM1_EN": "Giza"             9906019
-		"EG22": [3154100, ],		// "ADM1_EN": "Beni Suef"        3802632
-		"EG23": [3596954, ],		// "ADM1_EN": "Fayoum"           4315024
-		"EG24": [5497095, ],		// "ADM1_EN": "Menia"            6719377
-		"EG25": [4383289, ],		// "ADM1_EN": "Assiut"           5386932
-		"EG26": [4967409, ],		// "ADM1_EN": "Suhag"            6101380
-		"EG27": [3164281, ],		// "ADM1_EN": "Qena"             3856969
-		"EG28": [1473975, ],		// "ADM1_EN": "Aswan"            1745778
-		"EG29": [1250209, ],		// "ADM1_EN": "Luxor"            1480004
-		"EG31": [359888, ],			// "ADM1_EN": "Red Sea"           423217
-		"EG32": [241247, ],			// "ADM1_EN": "New Valley"        278847
-		"EG33": [425624, ],			// "ADM1_EN": "Matrouh"           610330
-		"EG34": [450328, ],			// "ADM1_EN": "North Sinai"       483347
-		"EG35": [102018, ],			// "ADM1_EN": "South Sinai"       121049
+		"EG"  : [109814553, 94798827,],		// "ADM0_EN": "Egypt"
+		"EG01": [ 10550836, 9539673, ],		// "ADM1_EN": "Cairo"
+		"EG02": [  5694989, 5163750, ],		// "ADM1_EN": "Alexandria"
+		"EG03": [   807372,  749371, ],		// "ADM1_EN": "Port Said"
+		"EG04": [   819567,  728180, ],		// "ADM1_EN": "Suez"
+		"EG11": [  1666670, 1496765, ],		// "ADM1_EN": "Damietta"
+		"EG12": [  7289211, 6492381, ],		// "ADM1_EN": "Dakahlia"
+		"EG13": [  8242756, 7163824, ],		// "ADM1_EN": "Sharkia"
+		"EG14": [  6373717, 5627420, ],		// "ADM1_EN": "Kalyoubia"
+		"EG15": [  3857374, 3362185, ],		// "ADM1_EN": "Kafr El-Shikh"
+		"EG16": [  5622010, 4999633, ],		// "ADM1_EN": "Gharbia"
+		"EG17": [  4926947, 4301601, ],		// "ADM1_EN": "Menoufia"
+		"EG18": [  7203971, 6171613, ],		// "ADM1_EN": "Behera"
+		"EG19": [  1528216, 1303993, ],		// "ADM1_EN": "Ismailia"
+		"EG21": [  9906019, 8632021, ],		// "ADM1_EN": "Giza"
+		"EG22": [  3802632, 3154100, ],		// "ADM1_EN": "Beni Suef"
+		"EG23": [  4315024, 3596954, ],		// "ADM1_EN": "Fayoum"
+		"EG24": [  6719377, 5497095, ],		// "ADM1_EN": "Menia"
+		"EG25": [  5386932, 4383289, ],		// "ADM1_EN": "Assiut"
+		"EG26": [  6101380, 4967409, ],		// "ADM1_EN": "Suhag"
+		"EG27": [  3856969, 3164281, ],		// "ADM1_EN": "Qena"
+		"EG28": [  1745778, 1473975, ],		// "ADM1_EN": "Aswan"
+		"EG29": [  1480004, 1250209, ],		// "ADM1_EN": "Luxor"
+		"EG31": [   423217,  359888, ],		// "ADM1_EN": "Red Sea"
+		"EG32": [   278847,  241247, ],		// "ADM1_EN": "New Valley"
+		"EG33": [   610330,  425624, ],		// "ADM1_EN": "Matrouh"
+		"EG34": [   483347,  450328, ],		// "ADM1_EN": "North Sinai"
+		"EG35": [   121049,  102018, ],		// "ADM1_EN": "South Sinai"
 	};
 
 	const mixin = {};
