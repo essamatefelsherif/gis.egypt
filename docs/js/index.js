@@ -1,6 +1,6 @@
 /**
- * @module  demo_splash_1
- * @desc    module to implement a splash screen prior to loading the Leaflet full map screen.
+ * @module  gis_egypt
+ * @desc    module to implement the web map.
  * @version v1.0.0
  * @author  Essam A. El-Sherif
  */
@@ -11,11 +11,11 @@ const map_center = L.latLng(28.652031, 30.750732);
 /** @const map_zoom {number} - fixed zoom level throughout all screens */
 const map_zoom = 5;
 
-/** @var map_elt {object} - variable to hold the HTMLElement object */
-let map_elt;
+/** @var map_html {object} - variable to hold the HTMLElement object */
+let map_html;
 
-/** @var map_1 {object} - variable to hold the Leaflet Map object */
-let map_1;
+/** @var map_leaflet {object} - variable to hold the Leaflet Map object */
+let map_leaflet;
 
 /** @var basemap_layers {object} - variable to hold the TileLayer objects */
 let basemap_layers;
@@ -23,10 +23,10 @@ let basemap_layers;
 /** @var basemap_layers {object} - variable to hold the default TileLayer object */
 let basemap_default;
 
-/* variables to hold GeoJSON objects */
+/* variables to hold GeoJSON administrative objects */
 let geojson_layer_eg0, geojson_layer_eg1, geojson_layer_eg2;
 
-/* variables to hold GeoJSON objects */
+/* variables to hold GeoJSON population objects */
 let geojson_layer_pop_0, geojson_layer_pop_1, geojson_layer_pop_2;
 
 const pop_style_0 = ['#eff3ff','#bdd7e7','#6baed6','#3182bd','#08519c'],
@@ -52,9 +52,9 @@ window.onload = () => {
 
 	init_egypt();
 
-	map_elt= document.getElementById('mapid');
+	map_html= document.getElementById('mapid');
 
-	map_1 = L.map(map_elt, {
+	map_leaflet = L.map(map_html, {
 		zoomControl        : false,
 		attributionControl : false,
 		dragging           : true,
@@ -371,11 +371,11 @@ function init_egypt(){
 function screen_1(){
 	'use strict';
 
-	map_1.options.minZoom = 4; map_1.options.maxZoom = 18;
-	map_1.setView(map_center, map_zoom);
-	var map_bounds = map_1.getBounds();
+	map_leaflet.options.minZoom = 4; map_leaflet.options.maxZoom = 18;
+	map_leaflet.setView(map_center, map_zoom);
+	var map_bounds = map_leaflet.getBounds();
 
-	basemap_default.addTo(map_1);
+	basemap_default.addTo(map_leaflet);
 
 	var banner_center = L.latLng(map_center.lat - 6, map_center.lng);
 	var banner_marker = L.marker(banner_center, {opacity:0.0, riseOnHover:true, bubblingMouseEvents:true});
@@ -384,7 +384,7 @@ function screen_1(){
 	banner += '<div class="small"><span class="divide">welcome to</span> exploring the map</div>';
 	banner += '<div class="small">click to proceed</div>';
 
-	banner_marker.addTo(map_1);
+	banner_marker.addTo(map_leaflet);
 	banner_marker.bindTooltip('', {direction:'center', permanent:true, interactive:true, className:'egy-banner'});
 
 	setTimeout(function(){
@@ -392,31 +392,31 @@ function screen_1(){
 	}, 350);
 
 	var f1, f2;
-	map_1.on('resize zoomend', f1 = function (e){
+	map_leaflet.on('resize zoomend', f1 = function (e){
 		this.fitBounds(map_bounds);
 	});
 
-	map_1.on('dragend',f2 = function (e){
+	map_leaflet.on('dragend',f2 = function (e){
 		this.panTo(map_center);
 	});
 
 	banner_marker.once('click', function(){
 		banner_marker.remove();
-		map_1.off('resize zoomend', f1);
-		map_1.off('dragend',f2);
+		map_leaflet.off('resize zoomend', f1);
+		map_leaflet.off('dragend',f2);
 
-		L.DomUtil.removeClass(map_elt, 'background');
-		map_1.invalidateSize(true);
-		map_1.setView(map_center, map_zoom);
+		L.DomUtil.removeClass(map_html, 'background');
+		map_leaflet.invalidateSize(true);
+		map_leaflet.setView(map_center, map_zoom);
 
 		var count = 0, elt;
 		var t = setInterval(function(){
 			if(count++ < 12){
-				map_1.invalidateSize(true);
-				map_1.setView(map_center, map_zoom);
+				map_leaflet.invalidateSize(true);
+				map_leaflet.setView(map_center, map_zoom);
 			}else{
 				clearInterval(t);
-				map_1.setView(map_center, map_zoom);
+				map_leaflet.setView(map_center, map_zoom);
 
 				elt = document.getElementById('frame');
 				L.DomUtil.removeClass(elt, 'background');
@@ -440,23 +440,23 @@ function screen_2(){
 	var ribbon = document.getElementsByClassName('esm-ribbon');
 	ribbon[0].parentNode.removeChild(ribbon[0]);
 
-	map_1.options.doubleClickZoom = map_1.options.scrollWheelZoom = true;
+	map_leaflet.options.doubleClickZoom = map_leaflet.options.scrollWheelZoom = true;
 
 	/* add zoom control */
 	var control_zoom = L.themeZoomControl({position:'topleft', className:'egy-leaflet-control-zoom'});
-	control_zoom.addTo(map_1);
+	control_zoom.addTo(map_leaflet);
 
 	/* add screen control */
 	var control_screen = L.themeScreenControl({position:'topleft', singleButton: true, className: 'egy-leaflet-control-screen'});
-	control_screen.addTo(map_1);
+	control_screen.addTo(map_leaflet);
 
 	/* add bookmark control */
 	var control_bm = L.themeBookmarkControl({position: 'topleft', center: map_center, zoom: map_zoom, title: 'Egypt', textButton: 'E', textButton: 'E', className: 'egy-leaflet-control-bookmark'});
-	control_bm.addTo(map_1);
+	control_bm.addTo(map_leaflet);
 
 	/* add scale control */
 	var control_scale = L.control.scale({imperial:false, maxWidth:100});
-	control_scale.addTo(map_1);
+	control_scale.addTo(map_leaflet);
 
 	/* add baselayers control */
 	var control_layers_base = L.themeLayersControl(basemap_layers, {}, {
@@ -469,7 +469,7 @@ function screen_2(){
 			baselayer:'', overlay:'', separator:'' }
 		}
 	);
-	control_layers_base.addTo(map_1);
+	control_layers_base.addTo(map_leaflet);
 
 	/* add overlayers control 1 */
 	var overlay = {'Egypt': geojson_layer_eg0, 'Egypt Governorates': geojson_layer_eg1, 'Egypt Governorates Sections': geojson_layer_eg2};
@@ -484,7 +484,7 @@ function screen_2(){
 				baselayer:'', overlay:'', separator:''}
 		}
 	);
-	control_layers_overlays.addTo(map_1);
+	control_layers_overlays.addTo(map_leaflet);
 
 	/* add overlayers control 2 */
 	var pop_control_style = L.themeLayersControl({}, {
@@ -503,9 +503,9 @@ function screen_2(){
 				separator:'egy-leaflet-control-layer-sep'}
 		}
 	);
-	pop_control_style.addTo(map_1);
+	pop_control_style.addTo(map_leaflet);
 
-	map_1.on('overlayadd', function(e){
+	map_leaflet.on('overlayadd', function(e){
 		var pop = false;
 		switch(e.name){
 			case 'Style Blue': pop_style_current = 0; pop = true; break;
@@ -530,12 +530,12 @@ function screen_2(){
 		postfix: my_credit,
 		className:'egy-leaflet-control-attribution',
 	});
-	control_attr.addTo(map_1);
+	control_attr.addTo(map_leaflet);
 
 	var active_layer = basemap_default;
 	var active_credit = active_layer.getAttribution();
 	var control_attr_prefix = control_attr.options.prefix;
-	var	narrow_screen = (map_1.getSize().x < 768);
+	var	narrow_screen = (map_leaflet.getSize().x < 768);
 
 	if(narrow_screen){
 		if(control_attr.options.postfix)
@@ -543,7 +543,7 @@ function screen_2(){
 		control_attr.removeAttribution(active_credit);
 	}
 
-	map_1.on('baselayerchange', function(e){
+	map_leaflet.on('baselayerchange', function(e){
 		active_layer = e.layer;
 		active_credit = active_layer.getAttribution();
 
@@ -554,7 +554,7 @@ function screen_2(){
 		}
 	});
 
-	map_1.on('resize', function(e){
+	map_leaflet.on('resize', function(e){
 		narrow_screen = (e.newSize.x < 768);
 
 		if(narrow_screen){
@@ -569,11 +569,11 @@ function screen_2(){
 	});
 
 	/* add message control 1 */
-	msg.addTo(map_1);
+	msg.addTo(map_leaflet);
 
 	/* add leaflet control */
 	var control_leaflet = L.control.theme({position: 'topright', leaflet: false, className: 'egy-leaflet-control'});
-	control_leaflet.addTo(map_1);
+	control_leaflet.addTo(map_leaflet);
 
 	control_leaflet.options.func = function(){
 		if(control_leaflet.options.leaflet){
@@ -640,5 +640,5 @@ function screen_2(){
 	}
 
 	/* initialize map */
-	geojson_layer_eg0.addTo(map_1);
+	geojson_layer_eg0.addTo(map_leaflet);
 }

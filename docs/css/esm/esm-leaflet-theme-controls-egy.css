@@ -70,7 +70,7 @@
 .egy-leaflet-control-layer-form-12::before,
 .egy-leaflet-control-layer-form-13::before{
 	display: none;
-} 
+}
 
 .egy-leaflet-control-layer-form-11::before{ content: url('./img/egy/egy_texture_marbl-1.png'); }
 .egy-leaflet-control-layer-form-12::before{ content: url('./img/egy/egy_texture_paper-1.jpg'); }
@@ -321,7 +321,7 @@
 /* Theme Message Box Control */
 
 .egy-leaflet-control-messagebox{
-	padding: 0; 
+	padding: 0;
 	background-color: transparent;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -488,7 +488,7 @@
 }
 
 /* Extra small devices (phones, 600px and down) */
-	@media only screen and (max-width: 600px) { 
+	@media only screen and (max-width: 600px) {
 		.egy-leaflet-control-layer-form-11, .egy-leaflet-control-layer-form-12, .egy-leaflet-control-layer-form-13{
 			font-size: 12px;
 		}
@@ -525,9 +525,10 @@
 			width: 30px;
 			height: 30px;
 		}
-	} 
+	}
+
 /* Small devices (portrait tablets and large phones, 600px and up) */
-	@media only screen and (min-width: 600px) {  
+	@media only screen and (min-width: 600px) {
 		.egy-leaflet-control-layer-form-11, .egy-leaflet-control-layer-form-12, .egy-leaflet-control-layer-form-13{
 			font-size: 13px;
 		}
@@ -564,9 +565,10 @@
 			width: 30px;
 			height: 30px;
 		}
-	} 
+	}
+
 /* Medium devices (landscape tablets, 768px and up) */
-	@media only screen and (min-width: 768px) {  
+	@media only screen and (min-width: 768px) {
 		.egy-leaflet-control-layer-form-11, .egy-leaflet-control-layer-form-12, .egy-leaflet-control-layer-form-13{
 			font-size: 14px;
 		}
@@ -606,13 +608,14 @@
 }
 
 /* Large devices (laptops/desktops, 992px and up) */
-	@media only screen and (min-width: 992px) {  
+	@media only screen and (min-width: 992px) {
 		.egy-leaflet-control-layer-form-11, .egy-leaflet-control-layer-form-12, .egy-leaflet-control-layer-form-13{
 			font-size: 15px;
 		}
-	} 
+	}
+
 /* Extra large devices (large laptops and desktops, 1200px and up) */
-	@media only screen and (min-width: 1200px) { 
+	@media only screen and (min-width: 1200px) {
 		.egy-leaflet-control-layer-form-11, .egy-leaflet-control-layer-form-12, .egy-leaflet-control-layer-form-13{
 			font-size: 16px;
 		}

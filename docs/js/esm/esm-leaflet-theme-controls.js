@@ -1,4 +1,5 @@
 (function(global, factory){
+
 	if(typeof exports === 'object' && typeof module !== 'undefined')
 		factory(exports);
 	else
@@ -6,7 +7,10 @@
 			define(['exports'], factory);
 	else
 		factory(global.L);
-}(this, function(exports){ 'use strict';
+
+}(this, function(exports){
+
+	'use strict';
 
 var version = '1.0.0';
 
@@ -1262,4 +1266,5 @@ exports.themeMessageBox = themeMessageBox;
 
 exports.Control.Theme = ThemeControl;
 exports.control.theme = themeControl;
+
 }));
