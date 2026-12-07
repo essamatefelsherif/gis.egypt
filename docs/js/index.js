@@ -1,8 +1,6 @@
 /**
- * @module  gis_egypt
- * @desc    module to implement the web map.
- * @version v1.0.0
- * @author  Essam A. El-Sherif
+ * @module  gis-egypt
+ * @desc    A module to implement the web map.
  */
 
 /** @const map_center {object} - fixed map center throughout all screens */
@@ -67,7 +65,7 @@ window.onload = () => {
 
 /**
  * @func
- * @param {string} title - the default TileLayer object.
+ * @param {string} title - The default TileLayer object title.
  * @desc  Initialize the basemap_layers and basemap_default with TileLayer objects.
  */
 function init_basemap(title){
@@ -116,16 +114,16 @@ function init_egypt(){
 	'use strict';
 
 	var flag_path = './img/gis/egypt', flag;
-	var esm = L.esmEgypt();
+	var egyptFeaturesPop = L.egyptFeaturesPop();
 
-	var geojson_eg0 = esm.getEgyptFeatures().eg0;
-	var geojson_eg1 = esm.getEgyptFeatures().eg1;
-	var geojson_eg2 = esm.getEgyptFeatures().eg2;
+	var geojson_eg0 = egyptFeaturesPop.getEgyptFeatures().eg0;
+	var geojson_eg1 = egyptFeaturesPop.getEgyptFeatures().eg1;
+	var geojson_eg2 = egyptFeaturesPop.getEgyptFeatures().eg2;
 
-	var pop = esm.getEgyptPop();
+	var pop = egyptFeaturesPop.getEgyptPop();
 
-	geojson_layer_eg0 = L.geoJSON(geojson_eg0, {style: styleFeature, onEachFeature: bindFeature_0});
-	geojson_layer_eg1 = L.geoJSON(geojson_eg1, {style: styleFeature, onEachFeature: bindFeature_1});
+	geojson_layer_eg0 = L.geoJSON(geojson_eg0, {style: styleFeature,   onEachFeature: bindFeature_0});
+	geojson_layer_eg1 = L.geoJSON(geojson_eg1, {style: styleFeature,   onEachFeature: bindFeature_1});
 	geojson_layer_eg2 = L.geoJSON(geojson_eg2, {style: styleFeature_2, onEachFeature: bindFeature_2});
 
 	geojson_layer_pop_0 = L.geoJSON(geojson_eg1, {style: styleFeaturePop_0, onEachFeature: bindFeaturePop});

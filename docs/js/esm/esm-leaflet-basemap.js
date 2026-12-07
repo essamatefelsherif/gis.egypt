@@ -1,6 +1,6 @@
 /**
  * @module esm-leaflet-basemap
- * @desc   A module that defines a class 'L.TileLayerProvider' for theb WMS service providers to use with the Leaflet.js L.tileLayer method.
+ * @desc   A module that defines a class 'L.TileLayerProvider' for WMS service providers, to use with the Leaflet.js {@link https://leafletjs.com/reference-1.9.4.html#tilelayer L.tileLayer method}.
  */
 
 (function(global, factory){
@@ -13,10 +13,11 @@
 	else
 		factory(global.L);
 
-}(this, function(exports){ 'use strict';
+}(this, function(exports){
+	'use strict';
 
 	/**
-	 * @const {object} basemap
+	 * @const {object} basemap.
 	 * @desc  An object with keys representing groups of WMS service providers, each is an object of different variances provided.
 	 */
 	const basemap = {
@@ -145,18 +146,15 @@
 		}
 	};
 
-	const mixin = {};
-	mixin.providers = basemap;
-
 	/**
 	 * @class TileLayerProvider
-	 * @desc  A class that extends Leaflet L.Class, to provide WMS service providers.
-	 * @see   {@link https://leafletjs.com/examples-v1/extending/extending-1-classes.html Extending Leaflet}
+	 * @desc  A class that extends Leaflet L.Class, for WMS service providers.
+	 * @see   {@link https://leafletjs.com/examples-v1/extending/extending-1-classes.html Extending Leaflet}.
 	 */
 	const TileLayerProvider = L.Class.extend({
 			initialize: function(provObj){
 
-				// Validate provObj given to override the default
+				// Validate the provObj given to override the default
 				if(typeof provObj !== 'object') return;
 				if(Object.keys(provObj).length === 0) return;
 
@@ -184,12 +182,12 @@
 			}
 		});
 
-	TileLayerProvider.include({providers: basemap});
+	TileLayerProvider.include( {providers: basemap} );
 
 	/**
 	 * @func
 	 * @param  {object} provObj - (OPTIONAL) Object given to override the default this.providers object.
-	 * @return Returns an instance of TileLayerProvider.
+	 * @return {object} An instance of TileLayerProvider.
 	 * @desc   Factory function to create and return an instance of TileLayerProvider.
 	 */
 	const tileLayerProvider = function(provObj){

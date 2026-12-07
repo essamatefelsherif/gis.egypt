@@ -1,3 +1,8 @@
+/**
+ * @module esm-leaflet-egypt
+ * @desc   A module that defines a class 'L.EgyptFeaturesPop' for Egypt features and population.
+ */
+
 (function(global, factory){
 
 	if(typeof exports === 'object' && typeof module !== 'undefined')
@@ -12,6 +17,10 @@
 
 	'use strict';
 
+	/**
+	 * @const {object} egyptFeatures.
+	 * @desc  An object with keys representing Egypt features collections.
+	 */
 	const egyptFeatures = {
 		eg0: {
 			"type": "FeatureCollection",
@@ -443,62 +452,73 @@
 
 	// https://www.capmas.gov.eg/home (Fri 27-Nov-2026)
 	const egyptPop = {
-		"EG"  : [109814553, 94798827,],		// "ADM0_EN": "Egypt"
-		"EG01": [ 10550836, 9539673, ],		// "ADM1_EN": "Cairo"
-		"EG02": [  5694989, 5163750, ],		// "ADM1_EN": "Alexandria"
-		"EG03": [   807372,  749371, ],		// "ADM1_EN": "Port Said"
-		"EG04": [   819567,  728180, ],		// "ADM1_EN": "Suez"
-		"EG11": [  1666670, 1496765, ],		// "ADM1_EN": "Damietta"
-		"EG12": [  7289211, 6492381, ],		// "ADM1_EN": "Dakahlia"
-		"EG13": [  8242756, 7163824, ],		// "ADM1_EN": "Sharkia"
-		"EG14": [  6373717, 5627420, ],		// "ADM1_EN": "Kalyoubia"
-		"EG15": [  3857374, 3362185, ],		// "ADM1_EN": "Kafr El-Shikh"
-		"EG16": [  5622010, 4999633, ],		// "ADM1_EN": "Gharbia"
-		"EG17": [  4926947, 4301601, ],		// "ADM1_EN": "Menoufia"
-		"EG18": [  7203971, 6171613, ],		// "ADM1_EN": "Behera"
-		"EG19": [  1528216, 1303993, ],		// "ADM1_EN": "Ismailia"
-		"EG21": [  9906019, 8632021, ],		// "ADM1_EN": "Giza"
-		"EG22": [  3802632, 3154100, ],		// "ADM1_EN": "Beni Suef"
-		"EG23": [  4315024, 3596954, ],		// "ADM1_EN": "Fayoum"
-		"EG24": [  6719377, 5497095, ],		// "ADM1_EN": "Menia"
-		"EG25": [  5386932, 4383289, ],		// "ADM1_EN": "Assiut"
-		"EG26": [  6101380, 4967409, ],		// "ADM1_EN": "Suhag"
-		"EG27": [  3856969, 3164281, ],		// "ADM1_EN": "Qena"
-		"EG28": [  1745778, 1473975, ],		// "ADM1_EN": "Aswan"
-		"EG29": [  1480004, 1250209, ],		// "ADM1_EN": "Luxor"
-		"EG31": [   423217,  359888, ],		// "ADM1_EN": "Red Sea"
-		"EG32": [   278847,  241247, ],		// "ADM1_EN": "New Valley"
-		"EG33": [   610330,  425624, ],		// "ADM1_EN": "Matrouh"
-		"EG34": [   483347,  450328, ],		// "ADM1_EN": "North Sinai"
-		"EG35": [   121049,  102018, ],		// "ADM1_EN": "South Sinai"
+		"EG"  : [109814553, 94798827, ],		// "ADM0_EN": "Egypt"
+		"EG01": [ 10550836,  9539673, ],		// "ADM1_EN": "Cairo"
+		"EG02": [  5694989,  5163750, ],		// "ADM1_EN": "Alexandria"
+		"EG03": [   807372,   749371, ],		// "ADM1_EN": "Port Said"
+		"EG04": [   819567,   728180, ],		// "ADM1_EN": "Suez"
+		"EG11": [  1666670,  1496765, ],		// "ADM1_EN": "Damietta"
+		"EG12": [  7289211,  6492381, ],		// "ADM1_EN": "Dakahlia"
+		"EG13": [  8242756,  7163824, ],		// "ADM1_EN": "Sharkia"
+		"EG14": [  6373717,  5627420, ],		// "ADM1_EN": "Kalyoubia"
+		"EG15": [  3857374,  3362185, ],		// "ADM1_EN": "Kafr El-Shikh"
+		"EG16": [  5622010,  4999633, ],		// "ADM1_EN": "Gharbia"
+		"EG17": [  4926947,  4301601, ],		// "ADM1_EN": "Menoufia"
+		"EG18": [  7203971,  6171613, ],		// "ADM1_EN": "Behera"
+		"EG19": [  1528216,  1303993, ],		// "ADM1_EN": "Ismailia"
+		"EG21": [  9906019,  8632021, ],		// "ADM1_EN": "Giza"
+		"EG22": [  3802632,  3154100, ],		// "ADM1_EN": "Beni Suef"
+		"EG23": [  4315024,  3596954, ],		// "ADM1_EN": "Fayoum"
+		"EG24": [  6719377,  5497095, ],		// "ADM1_EN": "Menia"
+		"EG25": [  5386932,  4383289, ],		// "ADM1_EN": "Assiut"
+		"EG26": [  6101380,  4967409, ],		// "ADM1_EN": "Suhag"
+		"EG27": [  3856969,  3164281, ],		// "ADM1_EN": "Qena"
+		"EG28": [  1745778,  1473975, ],		// "ADM1_EN": "Aswan"
+		"EG29": [  1480004,  1250209, ],		// "ADM1_EN": "Luxor"
+		"EG31": [   423217,   359888, ],		// "ADM1_EN": "Red Sea"
+		"EG32": [   278847,   241247, ],		// "ADM1_EN": "New Valley"
+		"EG33": [   610330,   425624, ],		// "ADM1_EN": "Matrouh"
+		"EG34": [   483347,   450328, ],		// "ADM1_EN": "North Sinai"
+		"EG35": [   121049,   102018, ],		// "ADM1_EN": "South Sinai"
 	};
 
 	const mixin = {};
 	mixin['egyptFeatures'] = egyptFeatures;
 	mixin['egyptPop'] = egyptPop;
 
-	const EsmEgypt = L.Class.extend({
-			includes: mixin,
+	/**
+	 * @class EgyptFeaturesPop
+	 * @desc  A class that extends Leaflet L.Class, to encapsulate Egypt features and population.
+	 * @see   {@link https://leafletjs.com/examples-v1/extending/extending-1-classes.html Extending Leaflet}.
+	 */
+	const EgyptFeaturesPop = L.Class.extend({
 
-			getEgyptFeatures: function(){
-				return this.egyptFeatures;
-			},
+		getEgyptFeatures: function(){
+			return this.egyptFeatures;
+		},
 
-			getEgyptPop: function(n = 0){
-				const obj = {};
+		getEgyptPop: function(n = 0){
+			const obj = {};
 
-				for(let k in this.egyptPop){
-					obj[k] = this.egyptPop[k][n];
-				}
+			for(let k in this.egyptPop){
+				obj[k] = this.egyptPop[k][n];
+			}
 
-				return obj;
-			},
+			return obj;
+		},
 	});
 
-	const esmEgypt = function(){
-		return new EsmEgypt();
+	EgyptFeaturesPop.include(mixin);
+
+	/**
+	 * @func
+	 * @return {object} An instance of EgyptFeaturesPop class.
+	 * @desc   Factory function to create and return an instance of EgyptFeaturesPop class.
+	 */
+	const egyptFeaturesPop = function(){
+		return new EgyptFeaturesPop();
 	}
 
-	exports.EsmEgypt = EsmEgypt;
-	exports.esmEgypt = esmEgypt;
+	exports.EgyptFeaturesPop = EgyptFeaturesPop;
+	exports.egyptFeaturesPop = egyptFeaturesPop;
 }));
